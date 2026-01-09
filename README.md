@@ -1,4 +1,6 @@
 #How to introduce stripe to express
+###以下が参考url
+https://ramble.impl.co.jp/4689/#toc1
 ##Sign up for stripe and create sandbox(test environment)
 ##get publishable key and secret key and write it to .env file
 ##Create test-products
@@ -48,3 +50,40 @@ app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
 ```
+
+
+###../public/index.htmlを作り、動作確認
+
+###javascriptからのリクエストに対応する処理など追加
+productIdを渡すのかと思ったら、priceIdじゃないと決済できなかったのが驚き。
+
+##今からの作業のポイント
+###セキュリティ
+###dbに保存すべき情報と方法
+###
+###複数のプランに対するUI画面構築とjs処理（これはプラン関係なく共通で使える関数のはず）
+###プランの更新や購入停止などのプログラムについて調べる
+https://zenn.dev/kenara/articles/bca38af0db0ba4
+###本番環境への移行作業
+
+
+以下が総合的な学習マップ
+https://zenn.dev/stellarcreate/articles/stripe-payment-personal-development-survey
+
+
+##MySQLに必要な情報を保存するために参考になる記事以下
+
+
+##MySQLをexpressと一緒にdocker環境で使用するときのmigrationの考え方をまとめる
+https://medium.com/@harshilsharmaa51/integrate-stripe-payment-with-nodejs-and-save-it-in-database-42a6b53c479b
+
+├── docker-compose.yml   ← 環境を作る
+├── backend/
+│   ├── Dockerfile       ← Node/Express実行環境
+│   ├── src/
+│   │   ├── app.js
+│   │   ├── routes/
+│   │   ├── models/      ← ORMモデル
+│   │   └── migrations/  ← ★スキーマ定義はここ
+└── mysql/
+    └── data/            ← DBの永続化
