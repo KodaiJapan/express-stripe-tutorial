@@ -1,4 +1,4 @@
-#How to introduce stripe to express
+#Introduce stripe to express
 ###以下が参考url
 https://ramble.impl.co.jp/4689/#toc1
 ##Sign up for stripe and create sandbox(test environment)
@@ -57,10 +57,11 @@ app.listen(PORT, () => {
 ###javascriptからのリクエストに対応する処理など追加
 productIdを渡すのかと思ったら、priceIdじゃないと決済できなかったのが驚き。
 
-##今からの作業のポイント
+
+
+##今からの作業のポイント 1/12(Mon)
 ###セキュリティ
 ###dbに保存すべき情報と方法
-###
 ###複数のプランに対するUI画面構築とjs処理（これはプラン関係なく共通で使える関数のはず）
 ###プランの更新や購入停止などのプログラムについて調べる
 https://zenn.dev/kenara/articles/bca38af0db0ba4

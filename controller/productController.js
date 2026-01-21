@@ -6,6 +6,8 @@ dotenv.config();
 export class ProductController {
     async buyCheckoutSubscription(req, res) {
         const { priceId } = req.body;
+
+
         const base_url = process.env.BASE_URL;
 
         // デバッグ用ログ
